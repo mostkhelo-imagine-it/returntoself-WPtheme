@@ -1,134 +1,16 @@
 <?php
-/**
- * Default page template — matches site theme
- * Any new page created in WordPress uses this automatically
- */
-get_header(); ?>
-
-<div id="rts-app">
-
-<!-- MOBILE TOP BAR -->
-<div class="mob-top" id="mobTop">
-  <?php
-    $mob_logo_en = get_theme_mod('rts_logo_mobile_en') ?: get_theme_mod('rts_logo');
-    $mob_logo_ar = get_theme_mod('rts_logo_mobile_ar') ?: get_theme_mod('rts_logo_ar', $mob_logo_en);
-  ?>
-  <a href="<?php echo home_url(); ?>" class="mob-logo-link">
-    <?php if ($mob_logo_en): ?><img src="<?php echo esc_url($mob_logo_en); ?>" alt="" class="mob-logo-img en-b"><?php else: ?><span class="mob-brand en"><?php echo esc_html(get_theme_mod('rts_brand_name_en','RETURN TO SELF')); ?></span><?php endif; ?>
-    <?php if ($mob_logo_ar): ?><img src="<?php echo esc_url($mob_logo_ar); ?>" alt="" class="mob-logo-img ar-b"><?php else: ?><span class="mob-brand ar"><?php echo esc_html(get_theme_mod('rts_brand_name_ar','واقع جديد')); ?></span><?php endif; ?>
-  </a>
-  <div class="mob-right">
-    <div class="mob-lang">
-      <button class="mlbtn on" data-lang-btn="en" onclick="setLang('en')">EN</button>
-      <span class="mlsep">|</span>
-      <button class="mlbtn" data-lang-btn="ar" onclick="setLang('ar')">العربية</button>
-    </div>
-    <button class="ham" onclick="toggleMenu()" id="hamBtn" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</div>
-
-<!-- MOBILE MENU -->
-<div class="mob-menu" id="mobMenu" style="display:none">
-  <?php for ($ni = 1; $ni <= 9; $ni++):
-    $ni_en = get_theme_mod("rts_nav_{$ni}_en",'');
-    $ni_ar = get_theme_mod("rts_nav_{$ni}_ar",'');
-    $ni_url = get_theme_mod("rts_nav_{$ni}_url",'#');
-    if (!$ni_en && !$ni_ar) continue;
-  ?>
-  <a href="<?php echo esc_url($ni_url); ?>">
-    <span class="en"><?php echo esc_html($ni_en); ?></span>
-    <span class="ar"><?php echo esc_html($ni_ar); ?></span>
-  </a>
-  <?php endfor; ?>
-</div>
-
-<div class="page">
-
-  <!-- SIDEBAR -->
-  <aside class="sb">
-    <div class="sb-logo">
-      <?php $logo_en = get_theme_mod('rts_logo'); $logo_ar = get_theme_mod('rts_logo_ar', $logo_en); ?>
-      <?php if ($logo_en || $logo_ar): ?>
-        <?php if ($logo_en): ?><img src="<?php echo esc_url($logo_en); ?>" alt="" class="sb-logo-img en-b"><?php endif; ?>
-        <?php if ($logo_ar): ?><img src="<?php echo esc_url($logo_ar); ?>" alt="" class="sb-logo-img ar-b"><?php endif; ?>
-      <?php else: ?>
-        <div class="sb-brand-en en-b"><?php echo get_theme_mod('rts_brand_name_en','RETURN TO SELF'); ?></div>
-        <div class="sb-brand-ar ar-b"><?php echo get_theme_mod('rts_brand_name_ar','واقع جديد'); ?></div>
-      <?php endif; ?>
-      <div class="sb-sub en"><?php echo esc_html(get_theme_mod('rts_brand_sub_en','Presence Academy')); ?></div>
-      <div class="sb-sub-ar ar"><?php echo esc_html(get_theme_mod('rts_brand_sub_ar','اكاديمية الحضور')); ?></div>
-    </div>
-    <nav class="sb-nav">
-      <ul>
+get_header(); 
+?>
+<main class="page-wrapper py-60">
+    <div class="container max-w-800 mx-auto bg-white p-40 radius-lg shadow-sm">
         <?php
-        $current_path = '/' . trim($GLOBALS['wp']->request, '/') . '/';
-        if ($current_path === '//') $current_path = '/';
-        for ($ni = 1; $ni <= 9; $ni++):
-          $ni_en  = get_theme_mod("rts_nav_{$ni}_en",'');
-          $ni_ar  = get_theme_mod("rts_nav_{$ni}_ar",'');
-          $ni_url = get_theme_mod("rts_nav_{$ni}_url",'#');
-          if (!$ni_en && !$ni_ar) continue;
-          $ni_path = parse_url($ni_url, PHP_URL_PATH) ?: '/';
-          $is_active = ($ni_path === $current_path);
+        while (have_posts()) : the_post();
+            echo '<h1 class="font-serif text-3xl mb-30 text-text-dark">' . get_the_title() . '</h1>';
+            echo '<div class="formatted-content">';
+            the_content();
+            echo '</div>';
+        endwhile;
         ?>
-        <li>
-          <a href="<?php echo esc_url($ni_url); ?>" <?php if($is_active) echo 'class="active"'; ?>>
-            <span class="en"><?php echo esc_html($ni_en); ?></span>
-            <span class="ar"><?php echo esc_html($ni_ar); ?></span>
-            <?php if ($is_active): ?><span class="dot"></span><?php else: ?><span class="plus">+</span><?php endif; ?>
-          </a>
-        </li>
-        <?php endfor; ?>
-      </ul>
-    </nav>
-    <div class="sb-auth">
-      <a class="sb-auth-login" href="<?php echo esc_url(get_theme_mod('rts_login_url','https://community.abdulrahmanabdullah.me/portal/?fcom_action=auth')); ?>">
-        <span class="en"><?php echo esc_html(get_theme_mod('rts_login_text_en','Login')); ?></span>
-        <span class="ar"><?php echo esc_html(get_theme_mod('rts_login_text_ar','تسجيل الدخول')); ?></span>
-      </a>
-      <a class="sb-auth-signup" href="<?php echo esc_url(get_theme_mod('rts_signup_url','https://community.abdulrahmanabdullah.me/portal/?fcom_action=auth&form=register')); ?>">
-        <span class="en"><?php echo esc_html(get_theme_mod('rts_signup_text_en','Sign Up')); ?></span>
-        <span class="ar"><?php echo esc_html(get_theme_mod('rts_signup_text_ar','إنشاء حساب')); ?></span>
-      </a>
     </div>
-  </aside>
-
-  <!-- MAIN -->
-  <div class="main">
-
-    <!-- TOPBAR -->
-    <header class="topbar">
-      <a class="topbar-a en" href="<?php echo esc_url(get_theme_mod('rts_topbar_link1_url','#')); ?>"><?php echo esc_html(get_theme_mod('rts_topbar_link1_en','Journal')); ?></a>
-      <a class="topbar-a ar" href="<?php echo esc_url(get_theme_mod('rts_topbar_link1_url','#')); ?>"><?php echo esc_html(get_theme_mod('rts_topbar_link1_ar','مذكرات')); ?></a>
-      <a class="topbar-a en" href="<?php echo esc_url(get_theme_mod('rts_topbar_link2_url','#')); ?>"><?php echo esc_html(get_theme_mod('rts_topbar_link2_en','Podcast')); ?></a>
-      <a class="topbar-a ar" href="<?php echo esc_url(get_theme_mod('rts_topbar_link2_url','#')); ?>"><?php echo esc_html(get_theme_mod('rts_topbar_link2_ar','بودكاست')); ?></a>
-      <a class="topbar-book en" href="<?php echo esc_url(get_theme_mod('rts_topbar_cta_url','#')); ?>"><?php echo esc_html(get_theme_mod('rts_topbar_cta_en','Book a Session')); ?></a>
-      <a class="topbar-book ar" href="<?php echo esc_url(get_theme_mod('rts_topbar_cta_url','#')); ?>"><?php echo esc_html(get_theme_mod('rts_topbar_cta_ar','احجز جلسة')); ?></a>
-      <div class="lang-row">
-        <button class="lbtn on" data-lang-btn="en" onclick="setLang('en')">EN</button>
-        <span class="lsep">|</span>
-        <button class="lbtn" data-lang-btn="ar" onclick="setLang('ar')">العربية</button>
-      </div>
-    </header>
-
-    <!-- PAGE CONTENT -->
-    <div class="default-page-content">
-      <?php while (have_posts()): the_post(); ?>
-        <?php if (get_the_title()): ?>
-        <div class="default-page-header">
-          <h1 class="default-page-title"><?php the_title(); ?></h1>
-        </div>
-        <?php endif; ?>
-        <div class="default-page-body">
-          <?php the_content(); ?>
-        </div>
-      <?php endwhile; ?>
-    </div>
-
-  </div><!-- end .main -->
-</div><!-- end .page -->
-</div><!-- end rts-app -->
-
+</main>
 <?php get_footer(); ?>
